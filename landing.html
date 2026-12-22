@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<title>Shop Morning - the 60-second morning brief for small e-shops (draft)</title>
+<link rel="stylesheet" href="styles.css">
+<style>body{padding-bottom:0}</style>
+</head>
+<body>
+<div class="land">
+  <header class="nav"><a class="brand" href="landing.html"><span class="logo" id="logo"></span>Shop Morning</a><a class="btn solid" href="index.html">Open the prototype</a></header>
+
+  <div class="hero-l">
+    <div>
+      <p class="eyebrow">For small Shopify and WooCommerce shops</p>
+      <h1>Know your shop in <em>60 seconds</em>, before your coffee cools.</h1>
+      <p class="lead">Every morning, Fennel the fox reads your numbers for you and tells you what matters today: what sold, what is running out, what looks odd, and the one thing worth doing. No dashboards. No analyst needed.</p>
+      <div class="row"><a class="btn coral" href="index.html">See a sample morning</a><a class="btn ghost" href="#how" style="color:var(--green)">How it works</a></div>
+    </div>
+    <div class="big-fox" id="fox" aria-hidden="false"></div>
+  </div>
+
+  <section id="problem"><h2>You run the shop. You should not have to run reports.</h2>
+    <div class="two-col"><p class="muted" style="font-size:1.05rem">Owners of small e-shops open three tabs every morning, squint at charts built for analysts, and still miss the thing that matters: the bestseller with four days of stock left, or the product that quietly started coming back.</p>
+    <ul class="plain"><li>Analytics tools answer questions you have not thought to ask.</li><li>Real alerts are buried between vanity metrics.</li><li>Small teams have no one to say "look at this one".</li></ul></div>
+  </section>
+
+  <section id="how"><h2>How it works</h2>
+    <div class="steps">
+      <div class="step panel"><b class="n">1</b><h3>Connect read-only</h3><p class="muted">Link Shopify or WooCommerce with read-only access. We never change your shop.</p></div>
+      <div class="step panel"><b class="n">2</b><h3>We run simple, explainable rules</h3><p class="muted">Yesterday against a normal weekday, days of stock against supplier lead time, refund spikes, abandoned carts. Every card shows "how do we know".</p></div>
+      <div class="step panel"><b class="n">3</b><h3>Fennel briefs you</h3><p class="muted">Three to five cards and one suggested action, with the reason. Calm or cheerful, at the time you choose.</p></div>
+    </div>
+  </section>
+
+  <section id="sample-sec"><h2>A real-looking card (fake shop)</h2><p class="muted">Computed live from the prototype's made-up data for "Hazel &amp; Hearth", a fictional home-goods store.</p>
+    <div class="sample" id="sample"></div></section>
+
+  <section id="principles"><h2>What we promise</h2>
+    <div class="two-col"><ul class="plain"><li><b>Short.</b> If it takes more than a minute, we failed.</li><li><b>Explainable.</b> No black box: every number comes with its rule.</li><li><b>Calm.</b> We only flag what is unusual, and say so when nothing is.</li></ul>
+    <ul class="plain"><li><b>Read-only.</b> We look at your shop, we never touch it.</li><li><b>Private.</b> Your data is yours; no selling, no sharing.</li><li><b>Human.</b> A friendly voice, not an alarm panel.</li></ul></div>
+  </section>
+
+  <section id="not"><h2>What Shop Morning is not</h2>
+    <p class="muted" style="font-size:1.05rem">Not a BI tool, not a forecasting engine, not an ad manager. It is a daily habit: one minute, one decision.</p>
+  </section>
+
+  <section><p class="notice"><b>Draft for internal discussion.</b> Prototype only, using entirely fictional data. Not published anywhere, no sign-up, nothing is collected. Pricing, name and claims are placeholders to be validated.</p></section>
+</div>
+<script src="data.js"></script><script src="insights.js"></script><script src="mascot.js"></script><script src="charts.js"></script>
+<script>
+(function () {
+  try { var t = JSON.parse(localStorage.getItem('shopMorning.settings') || '{}').theme; if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
+  document.getElementById('logo').innerHTML = Mascot.svg('calm', '');
+  document.getElementById('fox').innerHTML = Mascot.svg('cheerful');
+  var A = Insights.analyze(ShopData.generate()), c = A.brief.cards[0], esc = Charts.esc;
+  document.getElementById('sample').innerHTML = '<article class="card" data-tone="' + c.tone + '"><p class="label"><span>' + esc(c.label) + '</span></p><p class="num">' + esc(c.big) + '</p><p class="sub">' + esc(c.sub) + '</p><p class="chip">' + esc(c.chip) + '</p>' + Charts.spark(c.spark.values, { label: 'Revenue, last 14 days' }) + '<details class="how"><summary>How do we know?</summary><p>' + esc(c.rule) + '</p></details></article>';
+})();
+</script>
+</body>
+</html>
